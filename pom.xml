@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ─────────────────────────────────────────
+         Spring Boot Parent
+         Manages dependency versions so you don't
+         have to specify them individually.
+    ───────────────────────────────────────── -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <relativePath/> <!-- look up parent from repository -->
+    </parent>
+
+    <!-- ─────────────────────────────────────────
+         Project Coordinates
+         groupId   : reverse-domain convention
+         artifactId: kebab-case project name
+         version   : start at 0.0.1-SNAPSHOT while in dev
+    ───────────────────────────────────────── -->
+    <groupId>com.fitness.tracker</groupId>
+    <artifactId>fitness-tracker</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>fitness-tracker</name>
+    <description>Fitness Tracker REST API – tracks user workout sessions and logs exercise data.</description>
+
+    <!-- ─────────────────────────────────────────
+         Global Properties
+         java.version is picked up by the parent POM
+         to configure the compiler plugin.
+    ───────────────────────────────────────── -->
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+
+    <!-- ─────────────────────────────────────────
+         Dependencies
+    ───────────────────────────────────────── -->
+    <dependencies>
+
+        <!-- Spring Boot Actuator – adds production-ready features like
+             health checks, metrics, and monitoring endpoints. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+
+        <!-- Spring Web – gives you @RestController, @RequestMapping,
+             the embedded Tomcat server, and Jackson (JSON ↔ Java). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Spring Data JPA – gives you JpaRepository, @Entity,
+             JPQL queries, and Hibernate as the ORM under the hood. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- H2 – lightweight in-memory database.
+             scope=runtime means it's on the classpath at runtime
+             but not needed to compile your source code. -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Validation – enables @Valid, @NotNull, @NotBlank, etc.
+             on your DTOs so Spring rejects bad input automatically. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Lombok – eliminates boilerplate: generates getters/setters,
+             constructors, equals/hashCode via annotations at compile time.
+             optional=true means downstream projects don't inherit it. -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Spring Boot Test – bundles JUnit 5, Mockito, AssertJ,
+             and @SpringBootTest so you can write unit & integration tests. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <!-- ─────────────────────────────────────────
+         Build Plugins
+    ───────────────────────────────────────── -->
+    <build>
+        <plugins>
+
+            <!-- Spring Boot Maven Plugin – packages the app as an
+                 executable "fat JAR" (includes all dependencies).
+                 The exclude block strips Lombok from the final JAR
+                 since it's only needed at compile time. -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
